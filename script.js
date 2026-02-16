@@ -1,6 +1,6 @@
 const order = prompt("Place your order here! Use commas between items!");
 
-const flavorsArray = userInputString.split(",");
+const flavorsArray = order.split(",");
 
 function getFlavorCounts(arr) {
   const counts = {};
