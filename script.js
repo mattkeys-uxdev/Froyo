@@ -1,15 +1,23 @@
 const order = prompt("Place your order here! Use commas between items!");
 
-const ordersArr = orderString.split(",");
+const flavorsArray = userInputString.split(",");
 
-const ordersCount = {};
+function getFlavorCounts(arr) {
+  const counts = {};
 
-for (let i = 0; i < ordersArr.length; i++) {
-  const currentFlavor = ordersArr[i];
-  if (currentFlavor in orderCount) {
-    ordersCount[currentFlavor] += 1;
-  } else {
-    orderCount[orderArr[i]] = 1;
+  for (let i = 0; i < arr.length; i++) {
+    const flavor = arr[i].trim();
+
+    if (counts[flavor]) {
+      counts[flavor] += 1;
+    } else {
+      counts[flavor] = 1;
+    }
   }
-  console.table(ordersCount);
+
+  return counts;
 }
+
+const finalOrder = getFlavorCounts(flavorsArray);
+
+console.table(finalOrder);
